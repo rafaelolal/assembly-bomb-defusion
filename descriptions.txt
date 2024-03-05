@@ -1,21 +1,43 @@
-[YOUR NAME HERE]
+Rafael Almeida
 
 Document your defusals in this file. Don't forget to identify the theme of each phase!
 
 =================
 
-Phase 1 Theme:
+Phase 1 Theme: comparison
 
 Description:
 
-
+* Checked the assembly code for the function phase_1
+* Noticed there is a mov to %esi, a call to strings_not_equal, a test on %eax, and a jne instruction
+* I assumed strings_not_equal compares two strings and returns 1 or 0
+* This return value is used to decide the jne
+* I want the jne to not occur because if it does it calls boom, which I assume explodes the bomb
+* jne would not occur if the zero flag was set (equal 1)
+* Because of how test works, ZF would be set if %eax was 0
+* I checked what was in %esi as a string, "I see dead people."
+* I used that as the code, strings_not_equal returned 0 (%eax was 0)
+* I achieved the goal of not triggering jne
 
 =================
 
-Phase 2 Theme:
+Phase 2 Theme: loops
 
 Description:
 
+* Checked the assembly for phase_2
+* Checked the assembly for read_six_numbers
+* Noticed it was setting all registers for args1-6, deduced it was reading 6 numbers
+* Noticed a call to sscanf, noticed the first argument was what I inputted
+    and the second argument was the format string for six numbers (confirming my hypothesis)
+* I noticed there was a loop going on given jumps in later parts to the code to earlier parts
+* I noticed %rbx was storing a pointer, and I noticed it was getting incremented by 4
+* Deduced %rbx had to be the array of the integers I inputted
+* I noticed the numbers in %rbx were getting compared with je to %eax, which was getting doubled
+* After that insight, I noticed that %rbx was getting stored in %eax, doubled,
+    and then compared to %rbx + 4 (the next number in the array)
+* If the current number doubled equals the next number, the loop would keep going and not trigger the bomb
+* The code must be doubling numbers
 
 
 =================
