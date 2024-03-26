@@ -1,3 +1,12 @@
 I see dead people.
+
 1 2 4 8 16 32
+
+0 i 456
+
+48 4
+
+master
+
+2 6 5 3 1 4
 
