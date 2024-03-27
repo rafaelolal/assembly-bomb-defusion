@@ -1,5 +1,3 @@
-Rafael Almeida
-
 Document your defusals in this file. Don't forget to identify the theme of each phase!
 
 =================
@@ -29,7 +27,7 @@ Description:
 * Checked the assembly for read_six_numbers
 * Noticed it was setting all registers for args1-6, deduced it was reading 6 numbers
 * Noticed a call to sscanf, noticed the first argument was what I inputted
-    and the second argument was the format string for six numbers (confirming my hypothesis)
+    and the second argument was the format string for six integers (confirming my hypothesis)
 * I noticed there was a loop going on given jumps in later parts to the code to earlier parts
 * I noticed %rbx was storing a pointer, and I noticed it was getting incremented by 4
 * Deduced %rbx had to be the array of the integers I inputted
@@ -37,7 +35,7 @@ Description:
 * After that insight, I noticed that %rbx was getting stored in %eax, doubled,
     and then compared to %rbx + 4 (the next number in the array)
 * If the current number doubled equals the next number, the loop would keep going and not trigger the bomb
-* The code must be doubling numbers
+* The code must be six integer that double every integer
 
 
 =================
@@ -103,20 +101,23 @@ Phase 6 Theme: recursion
 Description:
 
 * I am not sure what the theme for this is, but by process of elimination it has to be recursion
-* It is also probably recursion because the linked lists are recursively defined???
+* It is also probably recursion because it uses linked lists which could be recursively defined
 * I quickly noticed that I needed 6 numbers in my input
-* Through a lot of trial and error, I noticed that the six numbers had to be unique and in the range 1-6
+* Through a lot of trial and error, I noticed that the six numbers had to be unique and in the range 1-6.
+	I noticed there was a loop that would compare every number to every other number and if it was equal, it would call boom.
+	There was another loop that would subtract one from the value and if the result of the subtraction or zero or less, it would also call boom.
 * I then noticed there was a loop over a linked list because gdb outputted things like "node_4", "node_2"...
 * I then began to check what was inside of these nodes by looking at the memory contents of "node_4 + 8" or "node_4 + 16".
     * "+ 16" gave me a reasonable value but changed the node I was looking at. "+ 8" gave me a crazy value.
-    It took me a while to notice that "+ 8" was the memory address of the next pointer
+    It took me a while to notice that "+ 8" was the memory address of the node the current node points to
 * I then noticed that it was iterating through the values in the linked list and making sure one was greater than the other,
     else it would call boom
-* It took me a lot more time to then notice that the code would dictate the linking of the nodes
+* It took me a lot more time to then notice that the code would dictate the linking of the nodes.
+	I noticed this because after every new code attempt, I would check the order of the notes and the number of the nodes matched the
+	order of the numbers inputted in the code
 * Then I noticed it would compare the first node, to the second node, and it wanted the first node to be greater than the second one
 * Combining these two insights, and the values of the nodes I figured out previously, it wanted the code to be the indexes of the nodes
     but with the respective values sorted in reverse order
 * I checked the values I found, indexed them, reversed their order, remapped the indexes, and used the new order of the indexes as the code
 
 =================
-
