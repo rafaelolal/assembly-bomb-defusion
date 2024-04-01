@@ -60,19 +60,17 @@ Description:
 
 =================
 
-Phase 4 Theme: structs
+Phase 4 Theme: recursive
 
 Description:
 
-* This one was really easy
-* The way I figured it out gave me no indication into what theme it may have so I am assuming it is "structs"
 * Noticed a call to sscanf and checked the format string and noticed it takes two digits
 * I noticed it would subtract 2 from the second digit and would call boom if the result
     of the subtraction was below or equal to 2
 * So I put 4 as my second digit in the code
-* I noticed it made a call to func_4 and would compare the return value to my first digit.
+* I noticed it made a call to itself (recursive function)  and would compare the return value to my first digit.
     If the comparison was not equal, it would call boom
-* I checked what func_4 returned and noticed it returned 48
+* I checked what the recursive call returned and noticed it returned 48
 * I put 48 as the value for the first digit in my code and defused the bomb
 
 
@@ -96,12 +94,10 @@ Description:
 
 =================
 
-Phase 6 Theme: recursion
+Phase 6 Theme: structs
 
 Description:
 
-* I am not sure what the theme for this is, but by process of elimination it has to be recursion
-* It is also probably recursion because it uses linked lists which could be recursively defined
 * I quickly noticed that I needed 6 numbers in my input
 * Through a lot of trial and error, I noticed that the six numbers had to be unique and in the range 1-6.
 	I noticed there was a loop that would compare every number to every other number and if it was equal, it would call boom.
