@@ -1,0 +1,119 @@
+Document your defusals in this file. Don't forget to identify the theme of each phase!
+
+=================
+
+Phase 1 Theme: comparison
+
+Description:
+
+* Checked the assembly code for the function phase_1
+* Noticed there is a mov to %esi, a call to strings_not_equal, a test on %eax, and a jne instruction
+* I assumed strings_not_equal compares two strings and returns 1 or 0
+* This return value is used to decide the jne
+* I want the jne to not occur because if it does it calls boom, which I assume explodes the bomb
+* jne would not occur if the zero flag was set (equal 1)
+* Because of how test works, ZF would be set if %eax was 0
+* I checked what was in %esi as a string, "I see dead people."
+* I used that as the code, strings_not_equal returned 0 (%eax was 0)
+* I achieved the goal of not triggering jne
+
+=================
+
+Phase 2 Theme: loops
+
+Description:
+
+* Checked the assembly for phase_2
+* Checked the assembly for read_six_numbers
+* Noticed it was setting all registers for args1-6, deduced it was reading 6 numbers
+* Noticed a call to sscanf, noticed the first argument was what I inputted
+    and the second argument was the format string for six integers (confirming my hypothesis)
+* I noticed there was a loop going on given jumps in later parts to the code to earlier parts
+* I noticed %rbx was storing a pointer, and I noticed it was getting incremented by 4
+* Deduced %rbx had to be the array of the integers I inputted
+* I noticed the numbers in %rbx were getting compared with je to %eax, which was getting doubled
+* After that insight, I noticed that %rbx was getting stored in %eax, doubled,
+    and then compared to %rbx + 4 (the next number in the array)
+* If the current number doubled equals the next number, the loop would keep going and not trigger the bomb
+* The code must be six integer that double every integer
+
+
+=================
+
+Phase 3 Theme: switch statements
+
+Description:
+
+* Checked the assembly for phase_3
+* Checked the arguments for a call to sscanf
+* Identified that my code had to be "%d %c %d"
+* Noticed there was a jump table because of the indirect jump
+* Noticed that the first int in my code was used to make the jump
+* I noticed that for the instructions of each of the potential places I could jump to
+    it would assign some value to %eax, and then compare the second int of my code to some number
+* If the comparison to the second int of my code was successful, it would make another jump.
+    There, it would compare whatever was put into %eax (%al), to the character I entered
+* I picked 0 as my first int for the code, checked that it would put the char 'i' into %al
+    and that it required the number 456 as the second int in my code to not trigger a jump to boom
+* So I entered 0 (first case in the switch statement) i (what that statement put into %al) 456 (a requirement to not boom)
+
+
+=================
+
+Phase 4 Theme: recursive
+
+Description:
+
+* Noticed a call to sscanf and checked the format string and noticed it takes two digits
+* I noticed it would subtract 2 from the second digit and would call boom if the result
+    of the subtraction was below or equal to 2
+* So I put 4 as my second digit in the code
+* I noticed it made a call to itself (recursive function)  and would compare the return value to my first digit.
+    If the comparison was not equal, it would call boom
+* I checked what the recursive call returned and noticed it returned 48
+* I put 48 as the value for the first digit in my code and defused the bomb
+
+
+=================
+
+Phase 5 Theme: array
+
+Description:
+
+* I noticed the input had to be a string of length 6
+* Then I noticed that the characters in the string were used to access a value in what seems to be an array
+* The value accessed was then incremented into a variable
+* That variable had to be equal to 0x35 or else it would make a call to boom
+* I noticed that the array would use the last 4 bits of the binary representation of the character to access the array
+* I printed the array using "x/16dw" because the array must have only 16 elements since it is indexed with 4 bits
+* I saw it was a list of random numbers
+* I created a small python script that mapped the letters of the alphabet to the corresponding numbers and found a combination of letters
+    who respective numbers would add to 0x35. I then improved this snippet to output real words that had letters that would sum to 0x35
+* Here are some words I found: eggnog, master, window, tariff, ticket, course, drawer, skewed, hermit, rocket, inward, touchy, source, malice, mussel, cosine
+
+
+=================
+
+Phase 6 Theme: structs
+
+Description:
+
+* I quickly noticed that I needed 6 numbers in my input
+* Through a lot of trial and error, I noticed that the six numbers had to be unique and in the range 1-6.
+	I noticed there was a loop that would compare every number to every other number and if it was equal, it would call boom.
+	There was another loop that would subtract one from the value and if the result of the subtraction or zero or less, it would also call boom.
+* I then noticed there was a loop over a linked list because gdb outputted things like "node_4", "node_2"...
+* I then began to check what was inside of these nodes by looking at the memory contents of "node_4 + 8" or "node_4 + 16".
+    * "+ 16" gave me a reasonable value but changed the node I was looking at. "+ 8" gave me a crazy value.
+    It took me a while to notice that "+ 8" was the memory address of the node the current node points to
+* I then noticed that it was iterating through the values in the linked list and making sure one was greater than the other,
+    else it would call boom
+* It took me a lot more time to then notice that the code would dictate the linking of the nodes.
+	I noticed this because after every new code attempt, I would check the order of the notes and the number of the nodes matched the
+	order of the numbers inputted in the code
+* Then I noticed it would compare the first node, to the second node, and it wanted the first node to be greater than the second one
+* Combining these two insights, and the values of the nodes I figured out previously, it wanted the code to be the indexes of the nodes
+    but with the respective values sorted in reverse order
+* I checked the values I found, indexed them, reversed their order, remapped the indexes, and used the new order of the indexes as the code
+
+=================

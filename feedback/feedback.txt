@@ -1,0 +1,10 @@
+Lab 3 - BitBomb
+Rafa
+
+Phases defused: 6/6
+
+Explosions: 1
+
+All looks good!
+
+Score: 100/100
